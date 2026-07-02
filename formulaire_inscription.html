@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulaire d'Inscription — ULT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo-cercle">ULT</div>
+    <div class="header-text">
+      <h1>Université du Lac Tanganyika</h1>
+      <p>Savoir · Excellence · Service — Bujumbura, Burundi</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html">Présentation</a>
+    <div class="dropdown">
+      <a href="#">Nos Programmes ▾</a>
+      <div class="dropdown-menu">
+        <a href="nos_programmes/facultes.html">Liste des Facultés</a>
+        <a href="nos_programmes/instituts.html">Instituts</a>
+      </div>
+    </div>
+    <a href="evenement.html">Événement</a>
+    <div class="dropdown">
+      <a href="#">Nos Projets ▾</a>
+      <div class="dropdown-menu">
+        <a href="nos_projets/tableaux_taches.html">Tableau des Tâches</a>
+      </div>
+    </div>
+    <a href="formulaire_inscription.html" class="active">Inscription</a>
+  </nav>
+
+  <div class="page-hero">
+    <p class="section-label">Rejoindre l'ULT</p>
+    <h2>Formulaire d'Inscription</h2>
+  </div>
+
+  <section class="section">
+    <p class="section-label">Candidature 2024–2025</p>
+    <h2>Déposez votre Dossier</h2>
+    <p class="section-intro">
+      Remplissez ce formulaire pour soumettre votre candidature à l'Université du Lac Tanganyika.
+      Tous les champs marqués d'un <span style="color:red">*</span> sont obligatoires.
+    </p>
+
+    <div class="form-grid" id="formInscription">
+
+      <div class="form-group">
+        <label for="nom">Nom <span style="color:red">*</span></label>
+        <input type="text" id="nom" placeholder="Votre nom de famille" required>
+      </div>
+
+      <div class="form-group">
+        <label for="prenom">Prénom <span style="color:red">*</span></label>
+        <input type="text" id="prenom" placeholder="Votre prénom" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ddn">Date de naissance <span style="color:red">*</span></label>
+        <input type="date" id="ddn" required>
+      </div>
+
+      <div class="form-group">
+        <label for="genre">Genre <span style="color:red">*</span></label>
+        <select id="genre" required>
+          <option value="">-- Sélectionner --</option>
+          <option>Masculin</option>
+          <option>Féminin</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse e-mail <span style="color:red">*</span></label>
+        <input type="email" id="email" placeholder="exemple@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="tel">Téléphone <span style="color:red">*</span></label>
+        <input type="tel" id="tel" placeholder="+257 XX XXX XXX" required>
+      </div>
+
+      <div class="form-group full">
+        <label for="adresse">Adresse complète</label>
+        <input type="text" id="adresse" placeholder="Quartier, commune, province — Burundi">
+      </div>
+
+      <div class="form-group">
+        <label for="faculte">Faculté souhaitée <span style="color:red">*</span></label>
+        <select id="faculte" required>
+          <option value="">-- Sélectionner --</option>
+          <option>Faculté Informatique</option>
+          <option>Faculté de Droit</option>
+          <option>Faculté des Sciences Économiques</option>
+          <option>Faculté de Médecine</option>
+          <option>Faculté de Génie Civil</option>
+          <option>Faculté des Lettres & SHS</option>
+          <option>Institut Supérieur d'Informatique</option>
+          <option>Institut de Gestion & Commerce</option>
+          <option>Institut des Sciences Agronomiques</option>
+          <option>Institut Hôtelier & Tourisme</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="niveau">Niveau d'études actuel <span style="color:red">*</span></label>
+        <select id="niveau" required>
+          <option value="">-- Sélectionner --</option>
+          <option>Terminale (en cours)</option>
+          <option>Diplôme d'État obtenu</option>
+          <option>Graduat obtenu</option>
+          <option>Licence obtenue</option>
+        </select>
+      </div>
+
+      <div class="form-group full">
+        <label for="ecole">École / Université précédente <span style="color:red">*</span></label>
+        <input type="text" id="ecole" placeholder="Nom de votre dernier établissement" required>
+      </div>
+
+      <div class="form-group full">
+        <label for="motivation">Lettre de motivation</label>
+        <textarea id="motivation" placeholder="Expliquez brièvement pourquoi vous souhaitez rejoindre l'ULT et vos objectifs professionnels..."></textarea>
+      </div>
+
+      <button class="btn-submit" type="button" onclick="soumettre()">
+        Soumettre ma candidature →
+      </button>
+
+      <div class="success-msg" id="successMsg">
+        ✅ Votre candidature a bien été soumise ! Vous recevrez une confirmation par e-mail dans les 48h.
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    function soumettre() {
+      const requis = ['nom', 'prenom', 'ddn', 'genre', 'email', 'tel', 'faculte', 'niveau', 'ecole'];
+      let valide = true;
+
+      requis.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.style.borderColor = '#c0392b';
+          valide = false;
+        } else {
+          el.style.borderColor = '#1a6b3c';
+        }
+      });
+
+      if (valide) {
+        document.getElementById('successMsg').style.display = 'block';
+        document.querySelector('.btn-submit').style.display = 'none';
+        window.scrollTo({ top: document.getElementById('successMsg').offsetTop - 100, behavior: 'smooth' });
+      } else {
+        alert('Veuillez remplir tous les champs obligatoires (marqués en rouge).');
+      }
+    }
+  </script>
+
+  <footer>
+    <div>
+      <p style="color:rgba(255,255,255,0.8); font-size:0.95rem; margin-bottom:6px;">Université du Lac Tanganyika</p>
+      <p>© 2024 ULT — Bujumbura, Burundi. Tous droits réservés.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Accueil</a>
+      <a href="nos_programmes/facultes.html">Programmes</a>
+      <a href="evenement.html">Événements</a>
+      <a href="formulaire_inscription.html">Inscription</a>
+    </div>
+  </footer>
+
+</body>
+</html>
